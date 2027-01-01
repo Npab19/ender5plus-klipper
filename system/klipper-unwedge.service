@@ -1,0 +1,12 @@
+[Unit]
+Description=Recover Klipper if FIRMWARE_RESTART is stuck after an e-stop during probing
+After=moonraker.service
+
+[Service]
+User=pcadmin
+ExecStart=/usr/bin/python3 /home/pcadmin/klipper-unwedge.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
